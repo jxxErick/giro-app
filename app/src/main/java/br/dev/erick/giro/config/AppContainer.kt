@@ -2,15 +2,24 @@ package br.dev.erick.giro.config
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
+import br.dev.erick.giro.BuildConfig
 import br.dev.erick.giro.engine.service.RideAnalysisService
 import br.dev.erick.giro.engine.service.RideTitleService
 import br.dev.erick.giro.engine.service.SessionSummaryService
+import br.dev.erick.giro.model.AppSettings
 import br.dev.erick.giro.repository.BikeRepository
 import br.dev.erick.giro.repository.DragRepository
 import br.dev.erick.giro.repository.RideRepository
 import br.dev.erick.giro.repository.SampleRepository
 import br.dev.erick.giro.repository.SettingsRepository
+import br.dev.erick.giro.service.DeviceService
+import br.dev.erick.giro.service.MotionSensorService
 import br.dev.erick.giro.service.PhotoService
+import br.dev.erick.giro.service.RecordingSessionService
+import br.dev.erick.giro.service.VoiceService
+import br.dev.erick.giro.service.location.GnssLocationService
+import br.dev.erick.giro.service.location.LocationService
+import br.dev.erick.giro.service.location.ReplayLocationService
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
 
@@ -29,4 +38,22 @@ class AppContainer(val context: Context) {
     val sessionSummary = SessionSummaryService()
 
     val photos by lazy { PhotoService(context) }
+    val gnss by lazy { GnssLocationService(context) }
+    val voice by lazy { VoiceService(context) }
+    val motion by lazy { MotionSensorService(context) }
+    val device by lazy { DeviceService(context) }
+
+    val recording by lazy {
+        RecordingSessionService(bikes, rides, samples, drag, settings, rideAnalysis, rideTitles, voice, motion, ::locationFor)
+    }
+
+    /** The real GNSS, or a replayed file in debug builds when one is chosen in the settings (RNF09). */
+    fun locationFor(settings: AppSettings): LocationService {
+        val replay = settings.replayFile
+        return if (BuildConfig.DEBUG && replay != null) {
+            ReplayLocationService(context, replay, settings.replaySpeedUp.toDouble())
+        } else {
+            gnss
+        }
+    }
 }
