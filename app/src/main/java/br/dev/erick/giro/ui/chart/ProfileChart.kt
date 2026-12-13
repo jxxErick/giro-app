@@ -176,15 +176,7 @@ internal fun DrawScope.drawGrid(
     style: TextStyle,
     formatX: (Double) -> String,
 ) {
-    val hair = 1.dp.toPx()
-    var v = s.minY
-    while (v <= s.maxY + 1e-9) {
-        val y = plot.y(s, v)
-        drawLine(if (v == s.minY) colors.axis else colors.grid, Offset(plot.left, y), Offset(plot.right, y), strokeWidth = hair)
-        val label = measurer.measure(formatTick(v), style)
-        drawText(label, topLeft = Offset(plot.left - label.size.width - 6.dp.toPx(), y - label.size.height / 2f))
-        v += s.yStep
-    }
+    drawYGrid(s, plot, colors, measurer, style)
     // Start, middle and end of x
     listOf(s.minX, (s.minX + s.maxX) / 2, s.maxX).forEachIndexed { i, x ->
         val label = measurer.measure(formatX(x), style)
@@ -198,8 +190,29 @@ internal fun DrawScope.drawGrid(
     }
 }
 
-private fun formatTick(v: Double): String =
-    if (abs(v) >= 10_000) "${(v / 1000).toInt()}k" else String.format(java.util.Locale.forLanguageTag("pt-BR"), "%,.0f", v)
+/** Hairline grid with the y ticks on the left; the baseline wears the axis color. */
+internal fun DrawScope.drawYGrid(s: Scale, plot: Plot, colors: ChartColors, measurer: TextMeasurer, style: TextStyle) {
+    val hair = 1.dp.toPx()
+    var v = s.minY
+    while (v <= s.maxY + 1e-9) {
+        val y = plot.y(s, v)
+        drawLine(if (v == s.minY) colors.axis else colors.grid, Offset(plot.left, y), Offset(plot.right, y), strokeWidth = hair)
+        val label = measurer.measure(formatTick(v, s.yStep), style)
+        drawText(label, topLeft = Offset(plot.left - label.size.width - 6.dp.toPx(), y - label.size.height / 2f))
+        v += s.yStep
+    }
+}
+
+/** Enough decimals to tell the ticks apart: 5 / 5,5 / 6 rather than 5 / 6 / 6. */
+internal fun formatTick(v: Double, step: Double): String {
+    if (abs(v) >= 10_000) return "${(v / 1000).toInt()}k"
+    val digits = when {
+        step >= 1 -> 0
+        step >= 0.1 -> 1
+        else -> 2
+    }
+    return String.format(java.util.Locale.forLanguageTag("pt-BR"), "%,.${digits}f", v)
+}
 
 internal fun DrawScope.drawSeries(xs: DoubleArray, ys: DoubleArray, s: Scale, plot: Plot, color: Color, wash: Boolean = true) {
     val line = Path()
