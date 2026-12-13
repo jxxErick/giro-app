@@ -24,8 +24,11 @@ data class GpsQuality(
 
 enum class GpsLevel { NONE, POOR, FAIR, GOOD }
 
-/** A drag attempt that was just saved, with the metrics that beat the bike's record. */
-data class SavedAttempt(val attemptId: Long, val newRecords: Set<String>)
+/**
+ * A drag attempt that was just saved: the metrics that beat the bike's record and the records
+ * as they were before it, for the "+0,32 s do seu melhor" line (RF34).
+ */
+data class SavedAttempt(val attemptId: Long, val newRecords: Set<String>, val previousBests: Map<String, Double> = emptyMap())
 
 /** Everything the live screens and the notification show while recording. */
 data class RecordingState(

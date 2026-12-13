@@ -316,6 +316,7 @@ class RecordingSessionService(
         val points = run.curve.map { DragPoint(attemptId = 0, timeS = it.timeS, speedKmh = it.speedKmh) }
         val id = drag.saveAttempt(attempt, results, points)
 
+        val previous = bests.toMap()
         // Records only count for reliable runs (RF33)
         val records = if (run.confidence.confidence == Confidence.RELIABLE) {
             run.results.filter { r -> bests[r.metric.key]?.let { r.timeS < it } ?: true }.map { it.metric.key }.toSet()
@@ -331,7 +332,7 @@ class RecordingSessionService(
                 voice.speak(VoiceService.dragResult(Format.metricSpoken(headline.metric), headline.timeS, records.isNotEmpty()))
             }
         }
-        return SavedAttempt(id, records)
+        return SavedAttempt(id, records, previous)
     }
 
     private suspend fun flush() {
