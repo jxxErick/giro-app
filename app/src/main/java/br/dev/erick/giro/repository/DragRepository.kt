@@ -39,6 +39,9 @@ abstract class DragRepository {
         return id
     }
 
+    @Query("DELETE FROM drag_session WHERE id = :id")
+    abstract suspend fun deleteSession(id: Long)
+
     @Query("DELETE FROM drag_attempt WHERE id = :id")
     abstract suspend fun deleteAttempt(id: Long)
 
