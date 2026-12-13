@@ -1,9 +1,7 @@
 package br.dev.erick.giro.ui.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BarChart
@@ -18,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -39,6 +36,7 @@ import br.dev.erick.giro.ui.screen.LiveScreen
 import br.dev.erick.giro.ui.screen.OnboardingScreen
 import br.dev.erick.giro.ui.screen.RecordHistoryScreen
 import br.dev.erick.giro.ui.screen.RideDetailScreen
+import br.dev.erick.giro.ui.screen.RideShareScreen
 import br.dev.erick.giro.ui.screen.RidesScreen
 import br.dev.erick.giro.ui.screen.SettingsScreen
 import br.dev.erick.giro.ui.screen.StatsScreen
@@ -121,7 +119,7 @@ fun GiroNavHost(
             }
             composable(Routes.RIDES) { RidesScreen(onOpenRide = { nav.navigate(Routes.ride(it)) }) }
             composable(Routes.RIDE) { RideDetailScreen(onBack = { nav.popBackStack() }, onShare = { nav.navigate(Routes.rideShare(it)) }) }
-            composable(Routes.RIDE_SHARE) { Placeholder("Compartilhar") }
+            composable(Routes.RIDE_SHARE) { RideShareScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.DRAG) {
                 DragScreen(
                     onBack = { nav.popBackStack() },
@@ -162,9 +160,4 @@ private fun NavHostController.navigateTop(route: String) {
         launchSingleTop = true
         restoreState = true
     }
-}
-
-@Composable
-private fun Placeholder(label: String) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(label) }
 }

@@ -49,3 +49,11 @@ data class RidesState(
     val totalMovingMs: Long = 0,
     val maxSpeedKmh: Double = 0.0,
 )
+
+/** The ride share screen (RF45, RF46): the card is drawn from this. */
+data class RideShareState(
+    val loading: Boolean = true,
+    val ride: Ride? = null,
+    val bike: Bike? = null,
+    val route: List<RouteSegment> = emptyList(),
+)
