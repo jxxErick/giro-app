@@ -15,16 +15,16 @@
 
 ## Marco 1 — Motor de medição (`engine`)
 
-- [ ] T1.1 Modelos: amostras, estatísticas, métricas, tentativa, selo
-- [ ] T1.2 `GeoService` (Haversine) e `SampleFilterService` (RF12)
-- [ ] T1.3 `RideAnalysisService`: distância, tempos, médias, altimetria (RF18)
-- [ ] T1.4 Máxima confiável (RF38), G (RF21), parciais (RF20), faixas de cor (RF17)
-- [ ] T1.5 `LaunchService`: largada por GPS, acelerômetro e rollout (RF30–RF32)
-- [ ] T1.6 `DragAnalysisService`: velocidade, distância e frenagem (RF26–RF28)
-- [ ] T1.7 `ConfidenceService` (RF33)
-- [ ] T1.8 `DragDetectorService`: máquina de estados ao vivo (RF29)
-- [ ] T1.9 `SessionSummaryService` (RF35) e `RideTitleService` (RF22)
-- [ ] T1.10 Kover ≥ 90%
+- [x] T1.1 Modelos: amostras, estatísticas, métricas, tentativa, selo
+- [x] T1.2 `GeoService` (Haversine) e `SampleFilterService` (RF12)
+- [x] T1.3 `RideAnalysisService`: distância, tempos, médias, altimetria (RF18)
+- [x] T1.4 Máxima confiável (RF38), G (RF21), parciais (RF20), faixas de cor (RF17)
+- [x] T1.5 `LaunchService`: largada por GPS, acelerômetro e rollout (RF30–RF32)
+- [x] T1.6 `DragAnalysisService`: velocidade, distância e frenagem (RF26–RF28)
+- [x] T1.7 `ConfidenceService` (RF33)
+- [x] T1.8 `DragDetectorService`: máquina de estados ao vivo (RF29)
+- [x] T1.9 `SessionSummaryService` (RF35) e `RideTitleService` (RF22)
+- [x] T1.10 Kover ≥ 90%
 
 ## Marco 2 — Banco e garagem
 
