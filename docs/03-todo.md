@@ -62,14 +62,14 @@
 
 ## Marco 6 — Arrancada
 
-- [ ] T6.1 Modo arrancada no serviço (GPS + acelerômetro)
-- [ ] T6.2 Tela: Pare a moto → PRONTO → correndo → resultado (RF29, RF34)
-- [ ] T6.3 Gravar sessões, tentativas, resultados e curvas
-- [ ] T6.4 Aviso do primeiro uso (RF37)
-- [ ] T6.5 Resultado falado e "Novo recorde!" (RF34, RF40)
-- [ ] T6.6 Sessão: melhor, média e dispersão (RF35)
-- [ ] T6.7 Tentativa: curva e sobreposição com outra (RF36)
-- [ ] T6.8 Métricas personalizadas e frenagem (RF27, RF28)
+- [x] T6.1 Modo arrancada no serviço (GPS + acelerômetro)
+- [x] T6.2 Tela: Pare a moto → PRONTO → correndo → resultado (RF29, RF34)
+- [x] T6.3 Gravar sessões, tentativas, resultados e curvas
+- [x] T6.4 Aviso do primeiro uso (RF37)
+- [x] T6.5 Resultado falado e "Novo recorde!" (RF34, RF40)
+- [x] T6.6 Sessão: melhor, média e dispersão (RF35)
+- [x] T6.7 Tentativa: curva e sobreposição com outra (RF36)
+- [x] T6.8 Métricas personalizadas e frenagem (RF27, RF28)
 
 ## Marco 7 — Recordes e estatísticas
 
