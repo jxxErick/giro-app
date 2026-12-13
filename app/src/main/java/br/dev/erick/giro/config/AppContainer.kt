@@ -10,6 +10,7 @@ import br.dev.erick.giro.repository.DragRepository
 import br.dev.erick.giro.repository.RideRepository
 import br.dev.erick.giro.repository.SampleRepository
 import br.dev.erick.giro.repository.SettingsRepository
+import br.dev.erick.giro.service.PhotoService
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
 
@@ -26,4 +27,6 @@ class AppContainer(val context: Context) {
     val rideAnalysis = RideAnalysisService()
     val rideTitles = RideTitleService()
     val sessionSummary = SessionSummaryService()
+
+    val photos by lazy { PhotoService(context) }
 }
