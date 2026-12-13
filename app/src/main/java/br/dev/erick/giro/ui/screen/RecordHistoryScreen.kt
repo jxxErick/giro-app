@@ -1,5 +1,6 @@
 package br.dev.erick.giro.ui.screen
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,7 +40,7 @@ import br.dev.erick.giro.ui.theme.Good
 import br.dev.erick.giro.viewmodel.RecordHistoryViewModel
 
 @Composable
-fun RecordHistoryScreen(onBack: () -> Unit) {
+fun RecordHistoryScreen(onBack: () -> Unit, onOpenRide: (Long) -> Unit, onOpenAttempt: (Long) -> Unit) {
     val vm: RecordHistoryViewModel = viewModel(factory = RecordHistoryViewModel.Factory)
     val state by vm.state.collectAsStateWithLifecycle()
     val key = state.key
@@ -85,7 +86,8 @@ fun RecordHistoryScreen(onBack: () -> Unit) {
                 val p = state.points[i]
                 // A point set a record when it moved the best-so-far line
                 val record = i == 0 || best[i] != best[i - 1]
-                Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val open = { if (lowerIsBetter) onOpenAttempt(p.id) else onOpenRide(p.id) }
+                Row(Modifier.fillMaxWidth().clickable(onClick = open).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(Format.dateTime(p.at), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     if (record) Pill("recorde", Good, Modifier.padding(end = 8.dp))
                     Text(recordValue(key, p.value), style = MaterialTheme.typography.titleMedium, fontWeight = if (record) FontWeight.Bold else FontWeight.Normal)

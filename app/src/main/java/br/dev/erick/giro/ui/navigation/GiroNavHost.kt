@@ -148,7 +148,13 @@ fun GiroNavHost(
                     onOpenRide = { nav.navigate(Routes.ride(it)) },
                 )
             }
-            composable(Routes.RECORD) { RecordHistoryScreen(onBack = { nav.popBackStack() }) }
+            composable(Routes.RECORD) {
+                RecordHistoryScreen(
+                    onBack = { nav.popBackStack() },
+                    onOpenRide = { nav.navigate(Routes.ride(it)) },
+                    onOpenAttempt = { nav.navigate(Routes.dragRun(it)) },
+                )
+            }
             composable(Routes.BIKE_EDIT) { BikeEditScreen(onDone = { nav.popBackStack() }) }
         }
     }

@@ -102,6 +102,7 @@ data class MetricBest(
 data class MetricHistoryPoint(
     @ColumnInfo(name = "started_at") val startedAt: Long,
     @ColumnInfo(name = "time_s") val timeS: Double,
+    @ColumnInfo(name = "attempt_id") val attemptId: Long,
 )
 
 /** Projection for the records list: the best reliable time of a metric and where it came from. */

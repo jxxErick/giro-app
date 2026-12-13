@@ -28,7 +28,7 @@ class RecordService(private val rides: RideRepository, private val drag: DragRep
         BikeRecord.LONGEST_RIDE_KEY -> rides.observeAllOf(bikeId).map { list ->
             list.filter { it.distanceM > 0 }.map { RecordPoint(it.startedAt, it.distanceM, it.id) }
         }
-        else -> drag.observeHistory(bikeId, key).map { list -> list.map { RecordPoint(it.startedAt, it.timeS, 0) } }
+        else -> drag.observeHistory(bikeId, key).map { list -> list.map { RecordPoint(it.startedAt, it.timeS, it.attemptId) } }
     }
 
     companion object {

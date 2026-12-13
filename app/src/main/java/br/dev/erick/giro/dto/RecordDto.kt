@@ -34,7 +34,7 @@ data class BikeRecord(
     }
 }
 
-/** One value in the evolution of a record (RF41). */
+/** One value in the evolution of a record (RF41); [id] is the ride or the drag attempt it came from. */
 data class RecordPoint(val at: Long, val value: Double, val id: Long)
 
 data class RecordHistoryState(

@@ -121,7 +121,7 @@ abstract class DragRepository {
     /** Every reliable time of one metric, oldest first (RF41). */
     @Query(
         """
-        SELECT a.started_at AS started_at, r.time_s AS time_s
+        SELECT a.started_at AS started_at, r.time_s AS time_s, a.id AS attempt_id
         FROM drag_result r JOIN drag_attempt a ON a.id = r.attempt_id
         WHERE a.bike_id = :bikeId AND a.confidence = 'RELIABLE' AND r.metric_key = :metricKey
         ORDER BY a.started_at
