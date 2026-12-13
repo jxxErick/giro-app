@@ -16,6 +16,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +30,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import br.dev.erick.giro.ui.screen.BikeEditScreen
 import br.dev.erick.giro.ui.screen.GarageScreen
+import br.dev.erick.giro.ui.screen.HomeScreen
+import br.dev.erick.giro.ui.screen.LiveScreen
+import br.dev.erick.giro.ui.screen.OnboardingScreen
+import kotlinx.coroutines.flow.MutableStateFlow
 
 private data class TopLevel(val route: String, val label: String, val icon: ImageVector)
 
@@ -40,10 +45,23 @@ private val topLevels = listOf(
 )
 
 @Composable
-fun GiroNavHost(nav: NavHostController = rememberNavController()) {
+fun GiroNavHost(
+    startDestination: String,
+    pendingRoute: MutableStateFlow<String?>,
+    nav: NavHostController = rememberNavController(),
+) {
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination
     val showBar = topLevels.any { top -> current?.hierarchy?.any { it.route == top.route } == true }
+
+    LaunchedEffect(nav) {
+        pendingRoute.collect { route ->
+            if (route != null) {
+                nav.navigate(route) { launchSingleTop = true }
+                pendingRoute.value = null
+            }
+        }
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -53,13 +71,7 @@ fun GiroNavHost(nav: NavHostController = rememberNavController()) {
                     topLevels.forEach { top ->
                         NavigationBarItem(
                             selected = current?.hierarchy?.any { it.route == top.route } == true,
-                            onClick = {
-                                nav.navigate(top.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { nav.navigateTop(top.route) },
                             icon = { Icon(top.icon, contentDescription = null) },
                             label = { Text(top.label) },
                         )
@@ -70,12 +82,39 @@ fun GiroNavHost(nav: NavHostController = rememberNavController()) {
     ) { padding ->
         NavHost(
             nav,
-            startDestination = Routes.HOME,
+            startDestination = startDestination,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
-            composable(Routes.HOME) { Placeholder("Início") }
+            composable(Routes.ONBOARDING) {
+                OnboardingScreen(onFinished = { needsBike ->
+                    nav.navigate(Routes.HOME) { popUpTo(Routes.ONBOARDING) { inclusive = true } }
+                    if (needsBike) nav.navigate(Routes.bikeEdit(0))
+                })
+            }
+            composable(Routes.HOME) {
+                HomeScreen(
+                    onOpenLive = { nav.navigate(Routes.LIVE) { launchSingleTop = true } },
+                    onOpenDrag = { nav.navigate(Routes.DRAG) { launchSingleTop = true } },
+                    onOpenRide = { nav.navigate(Routes.ride(it)) },
+                    onOpenRides = { nav.navigateTop(Routes.RIDES) },
+                    onAddBike = { nav.navigate(Routes.bikeEdit(0)) },
+                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                )
+            }
+            composable(Routes.LIVE) {
+                LiveScreen(
+                    onBack = { nav.popBackStack(Routes.HOME, inclusive = false) || nav.navigateUp() },
+                    onFinished = { rideId ->
+                        nav.popBackStack(Routes.HOME, inclusive = false)
+                        if (rideId != null) nav.navigate(Routes.ride(rideId))
+                    },
+                )
+            }
             composable(Routes.RIDES) { Placeholder("Rolês") }
+            composable(Routes.RIDE) { Placeholder("Rolê") }
+            composable(Routes.DRAG) { Placeholder("Arrancada") }
             composable(Routes.STATS) { Placeholder("Estatísticas") }
+            composable(Routes.SETTINGS) { Placeholder("Ajustes") }
             composable(Routes.GARAGE) {
                 GarageScreen(
                     onOpenBike = { nav.navigate(Routes.bikeEdit(it)) },
@@ -84,6 +123,14 @@ fun GiroNavHost(nav: NavHostController = rememberNavController()) {
             }
             composable(Routes.BIKE_EDIT) { BikeEditScreen(onDone = { nav.popBackStack() }) }
         }
+    }
+}
+
+private fun NavHostController.navigateTop(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }
 
