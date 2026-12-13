@@ -1,5 +1,6 @@
-package br.dev.erick.giro.ui.component
+package br.dev.erick.giro.config
 
+import br.dev.erick.giro.engine.model.DragMetric
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -58,6 +59,20 @@ object Format {
     fun dayMonth(epochMs: Long): String = dayMonth.format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
     fun date(epochMs: Long): String = date.format(Instant.ofEpochMilli(epochMs).atZone(zone))
+
+    /** Short label for lists and charts: "0–100 km/h", "402 m", "100–0 km/h". */
+    fun metric(metric: DragMetric): String = when (metric) {
+        is DragMetric.SpeedRange -> "${metric.fromKmh}–${metric.toKmh} km/h"
+        is DragMetric.Distance -> "${metric.meters} m"
+        is DragMetric.Braking -> "${metric.fromKmh}–0 km/h"
+    }
+
+    /** What the voice says: "0 a 100", "402 metros", "Frenagem de 100 a 0". */
+    fun metricSpoken(metric: DragMetric): String = when (metric) {
+        is DragMetric.SpeedRange -> "${metric.fromKmh} a ${metric.toKmh}"
+        is DragMetric.Distance -> "${metric.meters} metros"
+        is DragMetric.Braking -> "Frenagem de ${metric.fromKmh} a 0"
+    }
 
     /** Parses what the rider typed, accepting a comma or a dot. */
     fun parseDecimal(text: String): Double? = text.trim().replace(',', '.').toDoubleOrNull()

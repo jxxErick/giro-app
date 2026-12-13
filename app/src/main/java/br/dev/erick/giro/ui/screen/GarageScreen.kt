@@ -31,7 +31,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.erick.giro.dto.GarageRow
 import br.dev.erick.giro.ui.component.BikePhoto
 import br.dev.erick.giro.ui.component.EmptyState
-import br.dev.erick.giro.ui.component.Format
+import br.dev.erick.giro.config.Format
 import br.dev.erick.giro.ui.component.GiroCard
 import br.dev.erick.giro.ui.component.GiroTopBar
 import br.dev.erick.giro.ui.component.Pill

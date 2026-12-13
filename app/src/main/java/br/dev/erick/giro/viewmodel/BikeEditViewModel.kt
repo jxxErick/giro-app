@@ -8,7 +8,7 @@ import br.dev.erick.giro.dto.BikeForm
 import br.dev.erick.giro.model.Bike
 import br.dev.erick.giro.repository.BikeRepository
 import br.dev.erick.giro.service.PhotoService
-import br.dev.erick.giro.ui.component.Format
+import br.dev.erick.giro.config.Format
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
