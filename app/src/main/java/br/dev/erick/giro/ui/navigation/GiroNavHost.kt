@@ -33,6 +33,7 @@ import br.dev.erick.giro.ui.screen.GarageScreen
 import br.dev.erick.giro.ui.screen.HomeScreen
 import br.dev.erick.giro.ui.screen.LiveScreen
 import br.dev.erick.giro.ui.screen.OnboardingScreen
+import br.dev.erick.giro.ui.screen.SettingsScreen
 import kotlinx.coroutines.flow.MutableStateFlow
 
 private data class TopLevel(val route: String, val label: String, val icon: ImageVector)
@@ -114,7 +115,10 @@ fun GiroNavHost(
             composable(Routes.RIDE) { Placeholder("Rolê") }
             composable(Routes.DRAG) { Placeholder("Arrancada") }
             composable(Routes.STATS) { Placeholder("Estatísticas") }
-            composable(Routes.SETTINGS) { Placeholder("Ajustes") }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(onBack = { nav.popBackStack() }, onOpenDragMetrics = { nav.navigate(Routes.DRAG_METRICS) })
+            }
+            composable(Routes.DRAG_METRICS) { Placeholder("Métricas") }
             composable(Routes.GARAGE) {
                 GarageScreen(
                     onOpenBike = { nav.navigate(Routes.bikeEdit(it)) },

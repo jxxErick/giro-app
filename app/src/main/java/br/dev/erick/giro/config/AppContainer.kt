@@ -47,6 +47,8 @@ class AppContainer(val context: Context) {
         RecordingSessionService(bikes, rides, samples, drag, settings, rideAnalysis, rideTitles, voice, motion, ::locationFor)
     }
 
+    fun replayFiles(): List<String> = ReplayLocationService.available(context)
+
     /** The real GNSS, or a replayed file in debug builds when one is chosen in the settings (RNF09). */
     fun locationFor(settings: AppSettings): LocationService {
         val replay = settings.replayFile

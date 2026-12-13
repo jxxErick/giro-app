@@ -13,6 +13,7 @@ object Routes {
     const val DRAG_RUN = "drag/run/{runId}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
+    const val DRAG_METRICS = "settings/drag-metrics"
 
     fun ride(id: Long) = "ride/$id"
     fun bike(id: Long) = "bike/$id"
