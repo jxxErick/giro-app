@@ -55,8 +55,8 @@ engine/src/main/kotlin/br/dev/erick/giro/engine/
 
 app/src/main/java/br/dev/erick/giro/
   GiroApp.kt, MainActivity.kt
-  config/      AppContainer, AppDatabase, Converters, NotificationChannels
-  model/       entidades Room (Bike, Ride, Sample, DragSession, DragRun, DragResult, DragPoint) e enums
+  config/      AppContainer, AppDatabase, NotificationChannels
+  model/       entidades Room (Bike, Ride, Sample, DragSession, DragAttempt, DragAttemptResult, DragPoint), AppSettings e enums
   repository/  DAOs Room (BikeRepository, RideRepository…) e SettingsRepository (DataStore)
   service/     RecordingForegroundService, RecordingSessionService, location/ (Gnss, Replay),
                VoiceService, ExportService, BackupService, ShareCardService, StatsService, RecordService
@@ -75,11 +75,11 @@ Regras: classe em `service` termina em `Service`; em `viewmodel`, em `ViewModel`
 | `ride` | id, bike_id, status (`RECORDING`, `PAUSED`, `FINISHED`), started_at, ended_at, title, note, distance_m, total_time_ms, moving_time_ms, avg_speed_kmh, avg_moving_speed_kmh, max_speed_kmh, min_alt_m, max_alt_m, elevation_gain_m, max_accel_g, max_brake_g, sample_rate_hz, gap_count, recovered |
 | `sample` | id, ride_id, segment, elapsed_nanos, epoch_ms, lat, lon, altitude_m, speed_mps, bearing, horizontal_acc_m, speed_acc_mps, satellites |
 | `drag_session` | id, bike_id, started_at, ended_at, rollout |
-| `drag_run` | id, session_id, bike_id, started_at, confidence (`RELIABLE`, `DOUBTFUL`, `INVALID`), reasons, slope_pct, launch_source (`ACCELEROMETER`, `GPS`), max_accel_g, peak_speed_kmh |
-| `drag_result` | id, run_id, metric_key (`speed:0-100`, `dist:402`, `brake:100-0`), time_ms, end_speed_kmh, distance_m |
-| `drag_point` | id, run_id, t_ms, speed_kmh (curva para o gráfico e a sobreposição) |
+| `drag_attempt` | id, session_id, bike_id, started_at, confidence (`RELIABLE`, `DOUBTFUL`, `INVALID`), issues, slope_pct, launch_source (`ACCELEROMETER`, `GPS`), max_accel_g, peak_speed_kmh |
+| `drag_result` | id, attempt_id, metric_key (`speed:0-100`, `dist:402`, `brake:100-0`), time_s, end_speed_kmh, distance_m |
+| `drag_point` | id, attempt_id, t_s, speed_kmh (curva para o gráfico e a sobreposição) |
 
-`segment` sobe a cada pausa manual, para a distância não ligar o ponto de antes da pausa ao de depois. Os números do rolê ficam gravados na linha do `ride` quando ele termina (lista e recordes sem reler as amostras). Recorde = consulta (`MIN(time_ms)` por métrica e moto, só `RELIABLE`; `MAX(max_speed_kmh)` dos rolês).
+`segment` sobe a cada pausa manual, para a distância não ligar o ponto de antes da pausa ao de depois. Os números do rolê ficam gravados na linha do `ride` quando ele termina (lista e recordes sem reler as amostras). Recorde = consulta (`MIN(time_s)` por métrica e moto, só `RELIABLE`; `MAX(max_speed_kmh)` dos rolês).
 
 ## 5. Gravação
 
