@@ -21,7 +21,7 @@ class LiveViewModel(private val recording: RecordingSessionService, settings: Se
     private val local = MutableStateFlow(Local())
 
     val state: StateFlow<LiveState> = combine(recording.state, settings.settings, local) { rec, prefs, l ->
-        LiveState(recording = rec, keepScreenOn = prefs.keepScreenOn, stopping = l.stopping, finishedRideId = l.finishedRideId)
+        LiveState(recording = rec, keepScreenOn = prefs.keepScreenOn, autoPause = prefs.autoPause, stopping = l.stopping, finishedRideId = l.finishedRideId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LiveState(recording = recording.state.value))
 
     fun pause() {

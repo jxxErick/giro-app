@@ -111,10 +111,14 @@ fun GpsBadge(gps: GpsQuality, modifier: Modifier = Modifier) {
         GpsLevel.FAIR -> Warn to "GPS ok"
         GpsLevel.GOOD -> Good to "GPS bom"
     }
-    val details = listOfNotNull(
-        gps.satellites?.takeIf { gps.hasFix }?.let { "$it sat" },
-        gps.horizontalAccM?.takeIf { gps.hasFix }?.let { "±${Format.decimal(it, 0)} m" },
-    ).joinToString(" · ")
+    val details = if (gps.level == GpsLevel.NONE) {
+        ""
+    } else {
+        listOfNotNull(
+            gps.satellites?.let { "$it sat" },
+            gps.horizontalAccM?.let { "±${Format.decimal(it, 0)} m" },
+        ).joinToString(" · ")
+    }
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(10.dp).clip(CircleShape).background(color))
         Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)

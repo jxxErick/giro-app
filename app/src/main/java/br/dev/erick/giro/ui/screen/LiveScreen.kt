@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.erick.giro.config.Format
+import br.dev.erick.giro.dto.GpsLevel
 import br.dev.erick.giro.dto.LiveState
 import br.dev.erick.giro.engine.model.mpsToKmh
 import br.dev.erick.giro.ui.component.GpsBadge
@@ -128,7 +129,7 @@ private fun Speed(state: LiveState, modifier: Modifier) {
                 else -> Spacer(Modifier.height(26.dp))
             }
             Text(
-                if (rec.gps.hasFix) Format.speed(rec.stats.speedMps.mpsToKmh()) else "--",
+                if (rec.gps.level != GpsLevel.NONE) Format.speed(rec.stats.speedMps.mpsToKmh()) else "--",
                 style = HugeNumber.copy(fontSize = 140.sp, lineHeight = 140.sp),
                 textAlign = TextAlign.Center,
             )
@@ -143,7 +144,11 @@ private fun Stats(state: LiveState) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(Modifier.fillMaxWidth()) {
             BigStat("Distância", Format.km(stats.distanceM), "km", Modifier.weight(1f))
-            BigStat("Tempo", Format.clock(state.recording.elapsedMs), null, Modifier.weight(1f))
+            if (state.autoPause) {
+                BigStat("Em movimento", Format.clock((stats.movingTimeS * 1000).toLong()), null, Modifier.weight(1f))
+            } else {
+                BigStat("Tempo", Format.clock(state.recording.elapsedMs), null, Modifier.weight(1f))
+            }
         }
         Row(Modifier.fillMaxWidth()) {
             StatTile("Média em movimento", Format.speed(stats.avgMovingSpeedMps.mpsToKmh()), Modifier.weight(1f), unit = "km/h")

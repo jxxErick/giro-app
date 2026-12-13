@@ -35,6 +35,8 @@ data class OnboardingState(
 data class LiveState(
     val recording: RecordingState = RecordingState.IDLE,
     val keepScreenOn: Boolean = true,
+    /** The clock shows only the moving time. */
+    val autoPause: Boolean = true,
     val stopping: Boolean = false,
     /** Set when the ride was saved: the screen opens its summary. Zero means it was empty and dropped. */
     val finishedRideId: Long? = null,
