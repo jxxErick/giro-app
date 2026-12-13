@@ -1,0 +1,20 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+/local.properties
+
+# IDE
+.idea/
+*.iml
+captures/
+
+# Release signing never leaves this machine
+/keystore/
+/keystore.properties
+*.jks
+*.keystore
+
+# Build outputs
+*.apk
+*.aab
