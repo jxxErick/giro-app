@@ -25,6 +25,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import br.dev.erick.giro.ui.component.BackupSection
 import br.dev.erick.giro.ui.screen.BikeDetailScreen
 import br.dev.erick.giro.ui.screen.BikeEditScreen
 import br.dev.erick.giro.ui.screen.DragMetricsScreen
@@ -131,7 +132,7 @@ fun GiroNavHost(
             composable(Routes.DRAG_RUN) { DragRunScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.STATS) { StatsScreen() }
             composable(Routes.SETTINGS) {
-                SettingsScreen(onBack = { nav.popBackStack() }, onOpenDragMetrics = { nav.navigate(Routes.DRAG_METRICS) })
+                SettingsScreen(onBack = { nav.popBackStack() }, onOpenDragMetrics = { nav.navigate(Routes.DRAG_METRICS) }, backup = { BackupSection() })
             }
             composable(Routes.DRAG_METRICS) { DragMetricsScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.GARAGE) {
