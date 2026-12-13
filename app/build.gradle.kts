@@ -69,7 +69,8 @@ android {
         abortOnError = true
         checkReleaseBuilds = false
         // Target stays on 36 until the Android 17 behavior changes are tested on a real phone.
-        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck", "OldTargetApi")
+        // LogNotTimber comes from a dependency's lint jar; the app logs with android.util.Log on purpose
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck", "OldTargetApi", "LogNotTimber")
     }
 }
 

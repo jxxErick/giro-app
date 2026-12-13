@@ -8,7 +8,6 @@ import android.location.GnssStatus
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
@@ -64,11 +63,7 @@ class GnssLocationService(private val context: Context) : LocationService {
         speedMps = if (hasSpeed()) speed.toDouble() else null,
         bearingDeg = if (hasBearing()) bearing.toDouble() else null,
         horizontalAccM = if (hasAccuracy()) accuracy.toDouble() else null,
-        speedAccMps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && hasSpeedAccuracy()) {
-            speedAccuracyMetersPerSecond.toDouble()
-        } else {
-            null
-        },
+        speedAccMps = if (hasSpeedAccuracy()) speedAccuracyMetersPerSecond.toDouble() else null,
         satellites = satellites.takeIf { it >= 0 },
     )
 }

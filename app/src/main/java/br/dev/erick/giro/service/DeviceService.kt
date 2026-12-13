@@ -5,11 +5,11 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 
 /** Permissions, battery and manufacturer quirks that decide whether a long ride survives (RF57). */
 class DeviceService(private val context: Context) {
@@ -25,10 +25,10 @@ class DeviceService(private val context: Context) {
     /** Sideloaded app: asking directly is allowed and saves the rider a trip through the settings. */
     @SuppressLint("BatteryLife")
     fun batteryOptimizationIntent(): Intent =
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
+        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri())
 
     fun appSettingsIntent(): Intent =
-        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
 
     /** Extra steps some brands need so the recording is not killed with the screen off. */
     fun manufacturerTip(): String? = when (Build.MANUFACTURER.lowercase()) {

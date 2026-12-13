@@ -143,7 +143,7 @@ private fun Field(
     label: String,
     value: String,
     error: String?,
-    modifier: Modifier = Modifier.fillMaxWidth(),
+    modifier: Modifier = Modifier,
     number: Boolean = false,
     decimal: Boolean = false,
     capitalize: Boolean = false,
@@ -165,6 +165,6 @@ private fun Field(
             },
             capitalization = if (capitalize) KeyboardCapitalization.Words else KeyboardCapitalization.None,
         ),
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
     )
 }
