@@ -103,3 +103,18 @@ data class MetricHistoryPoint(
     @ColumnInfo(name = "started_at") val startedAt: Long,
     @ColumnInfo(name = "time_s") val timeS: Double,
 )
+
+/** Projection for the records list: the best reliable time of a metric and where it came from. */
+data class MetricRecord(
+    @ColumnInfo(name = "metric_key") val metricKey: String,
+    @ColumnInfo(name = "best_s") val bestS: Double,
+    @ColumnInfo(name = "attempt_id") val attemptId: Long,
+    @ColumnInfo(name = "started_at") val startedAt: Long,
+)
+
+/** Projection for comparing bikes (RF43): best reliable time of each metric of each bike. */
+data class BikeMetricBest(
+    @ColumnInfo(name = "bike_id") val bikeId: Long,
+    @ColumnInfo(name = "metric_key") val metricKey: String,
+    @ColumnInfo(name = "best_s") val bestS: Double,
+)

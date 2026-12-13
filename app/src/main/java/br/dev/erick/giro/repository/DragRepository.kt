@@ -4,12 +4,14 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import br.dev.erick.giro.model.BikeMetricBest
 import br.dev.erick.giro.model.DragAttempt
 import br.dev.erick.giro.model.DragAttemptResult
 import br.dev.erick.giro.model.DragPoint
 import br.dev.erick.giro.model.DragSession
 import br.dev.erick.giro.model.MetricBest
 import br.dev.erick.giro.model.MetricHistoryPoint
+import br.dev.erick.giro.model.MetricRecord
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -91,6 +93,30 @@ abstract class DragRepository {
         """,
     )
     abstract suspend fun bests(bikeId: Long): List<MetricBest>
+
+    /**
+     * Best reliable time of each metric of a bike, with its attempt. SQLite takes the bare columns
+     * from the row that holds the MIN, so attempt_id and started_at belong to the record itself.
+     */
+    @Query(
+        """
+        SELECT r.metric_key AS metric_key, MIN(r.time_s) AS best_s, a.id AS attempt_id, a.started_at AS started_at
+        FROM drag_result r JOIN drag_attempt a ON a.id = r.attempt_id
+        WHERE a.bike_id = :bikeId AND a.confidence = 'RELIABLE'
+        GROUP BY r.metric_key
+        """,
+    )
+    abstract fun observeRecords(bikeId: Long): Flow<List<MetricRecord>>
+
+    @Query(
+        """
+        SELECT a.bike_id AS bike_id, r.metric_key AS metric_key, MIN(r.time_s) AS best_s
+        FROM drag_result r JOIN drag_attempt a ON a.id = r.attempt_id
+        WHERE a.confidence = 'RELIABLE'
+        GROUP BY a.bike_id, r.metric_key
+        """,
+    )
+    abstract fun observeBestsByBike(): Flow<List<BikeMetricBest>>
 
     /** Every reliable time of one metric, oldest first (RF41). */
     @Query(
