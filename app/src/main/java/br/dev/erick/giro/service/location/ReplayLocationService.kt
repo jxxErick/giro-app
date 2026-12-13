@@ -24,12 +24,15 @@ class ReplayLocationService(
         val rows = read()
         if (rows.isEmpty()) return@flow
         val startClock = SystemClock.elapsedRealtimeNanos()
+        // The replay clock runs speedUp times faster than the real one, so it keeps growing across
+        // restarts and a recovered ride gets later timestamps than the ones already stored
+        val base = (startClock * speedUp).roundToLong()
         val startEpoch = System.currentTimeMillis()
         val t0 = rows.first().timeS
         for (row in rows) {
             // Stored times stay at the recorded pace so speeds match positions; only the wait is shortened
             val offsetS = row.timeS - t0
-            val due = startClock + (offsetS * 1e9).roundToLong()
+            val due = base + (offsetS * 1e9).roundToLong()
             val realDue = startClock + (offsetS / speedUp * 1e9).roundToLong()
             val wait = (realDue - SystemClock.elapsedRealtimeNanos()) / 1_000_000
             if (wait > 0) delay(wait)
