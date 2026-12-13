@@ -81,10 +81,10 @@
 
 ## Marco 8 — Compartilhar, exportar, backup e ajustes
 
-- [ ] T8.1 Exportar GPX e CSV (RF46)
-- [ ] T8.2 Card de compartilhamento do rolê e da arrancada (RF45)
-- [ ] T8.3 Backup e restauração (RF47)
-- [ ] T8.4 Ajustes: voz, pausa, rollout, limites do selo, tema (RF58)
+- [x] T8.1 Exportar GPX e CSV (RF46)
+- [x] T8.2 Card de compartilhamento do rolê e da arrancada (RF45)
+- [x] T8.3 Backup e restauração (RF47)
+- [x] T8.4 Ajustes: voz, pausa, rollout, limites do selo, tema (RF58)
 
 ## Marco 9 — Entrega
 
