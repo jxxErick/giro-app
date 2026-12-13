@@ -47,3 +47,26 @@ enum class SpeedBand(val minKmh: Double, val maxKmh: Double) {
 
 /** A stretch of the route drawn with one color. */
 data class RouteSegment(val band: SpeedBand, val points: List<LatLon>)
+
+/** One filtered fix ready for the charts and the map cursor; time and distance from the start. */
+data class ProfilePoint(
+    val timeS: Double,
+    val distanceM: Double,
+    val speedKmh: Double,
+    val altitudeM: Double?,
+    val position: LatLon,
+)
+
+/** Numbers for the live screen. */
+data class LiveRideStats(
+    val distanceM: Double,
+    val movingTimeS: Double,
+    val speedMps: Double,
+    val maxSpeedMps: Double,
+    val avgMovingSpeedMps: Double,
+    val autoPaused: Boolean,
+) {
+    companion object {
+        val EMPTY = LiveRideStats(0.0, 0.0, 0.0, 0.0, 0.0, autoPaused = false)
+    }
+}
