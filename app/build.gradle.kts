@@ -68,7 +68,8 @@ android {
     lint {
         abortOnError = true
         checkReleaseBuilds = false
-        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck")
+        // Target stays on 36 until the Android 17 behavior changes are tested on a real phone.
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck", "OldTargetApi")
     }
 }
 
