@@ -28,6 +28,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import br.dev.erick.giro.ui.screen.BikeDetailScreen
 import br.dev.erick.giro.ui.screen.BikeEditScreen
 import br.dev.erick.giro.ui.screen.DragMetricsScreen
 import br.dev.erick.giro.ui.screen.DragRunScreen
@@ -36,9 +37,11 @@ import br.dev.erick.giro.ui.screen.GarageScreen
 import br.dev.erick.giro.ui.screen.HomeScreen
 import br.dev.erick.giro.ui.screen.LiveScreen
 import br.dev.erick.giro.ui.screen.OnboardingScreen
+import br.dev.erick.giro.ui.screen.RecordHistoryScreen
 import br.dev.erick.giro.ui.screen.RideDetailScreen
 import br.dev.erick.giro.ui.screen.RidesScreen
 import br.dev.erick.giro.ui.screen.SettingsScreen
+import br.dev.erick.giro.ui.screen.StatsScreen
 import kotlinx.coroutines.flow.MutableStateFlow
 
 private data class TopLevel(val route: String, val label: String, val icon: ImageVector)
@@ -128,17 +131,26 @@ fun GiroNavHost(
                 )
             }
             composable(Routes.DRAG_RUN) { DragRunScreen(onBack = { nav.popBackStack() }) }
-            composable(Routes.STATS) { Placeholder("Estatísticas") }
+            composable(Routes.STATS) { StatsScreen() }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = { nav.popBackStack() }, onOpenDragMetrics = { nav.navigate(Routes.DRAG_METRICS) })
             }
             composable(Routes.DRAG_METRICS) { DragMetricsScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.GARAGE) {
                 GarageScreen(
-                    onOpenBike = { nav.navigate(Routes.bikeEdit(it)) },
+                    onOpenBike = { nav.navigate(Routes.bike(it)) },
                     onAddBike = { nav.navigate(Routes.bikeEdit(0)) },
                 )
             }
+            composable(Routes.BIKE) {
+                BikeDetailScreen(
+                    onBack = { nav.popBackStack() },
+                    onEdit = { nav.navigate(Routes.bikeEdit(it)) },
+                    onOpenRecord = { bikeId, key -> nav.navigate(Routes.record(bikeId, key)) },
+                    onOpenRide = { nav.navigate(Routes.ride(it)) },
+                )
+            }
+            composable(Routes.RECORD) { RecordHistoryScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.BIKE_EDIT) { BikeEditScreen(onDone = { nav.popBackStack() }) }
         }
     }
