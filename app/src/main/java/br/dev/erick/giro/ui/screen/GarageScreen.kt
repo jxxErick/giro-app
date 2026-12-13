@@ -101,7 +101,7 @@ private fun BikeCard(row: GarageRow, onClick: () -> Unit, onMakeDefault: () -> U
                     Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(
-                    "${Format.decimal(row.odometerKm, 0)} km no odômetro · ${row.rides} rolês",
+                    "${Format.decimal(row.odometerKm, 0)} km no odômetro · ${Format.count(row.rides, "rolê", "rolês")}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

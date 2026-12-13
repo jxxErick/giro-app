@@ -7,6 +7,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -67,7 +68,8 @@ class RecordingForegroundService : Service() {
     }
 
     private fun enterForeground(notification: Notification): Boolean = try {
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
         true
     } catch (e: SecurityException) {
         // Permission revoked, or the system refused a location service from the background
@@ -142,7 +144,7 @@ class RecordingForegroundService : Service() {
                         text = when (state.drag.phase) {
                             DragPhase.ARMED -> "Pronto: pode acelerar"
                             DragPhase.RUNNING -> "Medindo…"
-                            else -> "Pare a moto para armar · ${state.attempts} tentativas"
+                            else -> "Pare a moto para armar · ${Format.count(state.attempts, "tentativa", "tentativas")}"
                         },
                     )
                 }

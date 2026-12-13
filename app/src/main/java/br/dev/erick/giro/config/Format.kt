@@ -16,7 +16,10 @@ object Format {
     private val dayMonth = DateTimeFormatter.ofPattern("d MMM", locale)
     private val date = DateTimeFormatter.ofPattern("dd/MM/yyyy", locale)
 
-    fun decimal(value: Double, digits: Int = 1): String = String.format(locale, "%.${digits}f", value)
+    fun decimal(value: Double, digits: Int = 1): String = String.format(locale, "%,.${digits}f", value)
+
+    /** Without thousands separator, for text fields the rider edits. */
+    fun plain(value: Double, digits: Int = 0): String = String.format(locale, "%.${digits}f", value)
 
     fun km(meters: Double): String = decimal(meters / 1000, if (meters < 100_000) 1 else 0)
 
@@ -73,6 +76,9 @@ object Format {
         is DragMetric.Distance -> "${metric.meters} metros"
         is DragMetric.Braking -> "Frenagem de ${metric.fromKmh} a 0"
     }
+
+    /** "1 rolê", "3 rolês". */
+    fun count(n: Int, singular: String, plural: String): String = "$n ${if (n == 1) singular else plural}"
 
     /** Parses what the rider typed, accepting a comma or a dot. */
     fun parseDecimal(text: String): Double? = text.trim().replace(',', '.').toDoubleOrNull()

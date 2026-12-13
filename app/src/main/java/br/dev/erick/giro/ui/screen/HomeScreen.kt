@@ -169,7 +169,7 @@ fun HomeScreen(
                                         if (rec.mode == RecordingMode.RIDE) {
                                             "${Format.kmWithUnit(rec.stats.distanceM)} · ${Format.clock(rec.elapsedMs)}"
                                         } else {
-                                            "${rec.attempts} tentativas"
+                                            Format.count(rec.attempts, "tentativa", "tentativas")
                                         },
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -232,7 +232,7 @@ private fun BikeHeader(state: HomeState, onSelect: (Long) -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(bike.displayName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Text(
-                "${Format.decimal(state.bikeKm, 0)} km no odômetro · ${state.bikeRides} rolês",
+                "${Format.decimal(state.bikeKm, 0)} km no odômetro · ${Format.count(state.bikeRides, "rolê", "rolês")}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
