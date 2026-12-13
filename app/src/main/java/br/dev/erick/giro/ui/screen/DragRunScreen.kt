@@ -1,5 +1,6 @@
 package br.dev.erick.giro.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -26,10 +28,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,22 +43,45 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.erick.giro.config.Format
 import br.dev.erick.giro.dto.CompareOption
 import br.dev.erick.giro.dto.DragRunState
+import br.dev.erick.giro.engine.model.Confidence
 import br.dev.erick.giro.engine.model.DragMetric
 import br.dev.erick.giro.engine.model.LaunchSource
 import br.dev.erick.giro.ui.chart.ChartColors
 import br.dev.erick.giro.ui.chart.CurveChart
 import br.dev.erick.giro.ui.chart.CurveSeries
 import br.dev.erick.giro.ui.component.ConfidenceBadge
+import br.dev.erick.giro.ui.component.DragCardData
 import br.dev.erick.giro.ui.component.GiroTopBar
 import br.dev.erick.giro.ui.component.SectionTitle
 import br.dev.erick.giro.ui.component.StatTile
+import br.dev.erick.giro.ui.component.confidenceLabel
+import br.dev.erick.giro.ui.component.renderDragCard
+import br.dev.erick.giro.ui.theme.Bad
+import br.dev.erick.giro.ui.theme.Good
+import br.dev.erick.giro.ui.theme.Warn
 import br.dev.erick.giro.viewmodel.DragRunViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun DragRunScreen(onBack: () -> Unit) {
     val vm: DragRunViewModel = viewModel(factory = DragRunViewModel.Factory)
     val state by vm.state.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var sharing by remember { mutableStateOf(false) }
+    val share: () -> Unit = {
+        if (!sharing) {
+            sharing = true
+            scope.launch {
+                runCatching {
+                    val card = renderDragCard(context, cardData(state))
+                    context.startActivity(vm.shareIntent(vm.image(card)))
+                }.onFailure { Toast.makeText(context, "Não deu para gerar a imagem", Toast.LENGTH_LONG).show() }
+                sharing = false
+            }
+        }
+    }
 
     LaunchedEffect(state.deleted) { if (state.deleted) onBack() }
     if (confirmDelete) {
@@ -68,7 +97,10 @@ fun DragRunScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             GiroTopBar("Tentativa", onBack = onBack, actions = {
-                if (state.attempt != null) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, contentDescription = "Excluir") }
+                if (state.attempt != null) {
+                    IconButton(onClick = share, enabled = !sharing && state.curve != null) { Icon(Icons.Outlined.Share, contentDescription = "Compartilhar") }
+                    IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, contentDescription = "Excluir") }
+                }
             })
         },
     ) { padding ->
@@ -170,6 +202,29 @@ private fun Compare(state: DragRunState, onPick: (CompareOption?) -> Unit) {
 private fun label(option: CompareOption, short: Boolean): String {
     val date = Format.dayMonth(option.attempt.startedAt) + " " + Format.time(option.attempt.startedAt)
     return if (short) date else "$date · ${option.bikeName} · ${Format.speed(option.attempt.peakSpeedKmh)} km/h"
+}
+
+/** RF45: the attempt as a story card, the first configured metric as the headline. */
+private fun cardData(state: DragRunState): DragCardData {
+    val attempt = requireNotNull(state.attempt)
+    val results = state.results.sortedBy { order(it.metricKey) }.mapNotNull { r -> DragMetric.parse(r.metricKey)?.let { it to r } }
+    val head = results.firstOrNull()
+    return DragCardData(
+        bikeName = state.bikeName,
+        photoPath = state.bikePhoto,
+        date = Format.dateTime(attempt.startedAt),
+        headlineLabel = head?.let { Format.metric(it.first) } ?: "Pico",
+        headlineValue = head?.let { Format.seconds(it.second.timeS) } ?: Format.speedWithUnit(attempt.peakSpeedKmh),
+        others = results.drop(1).map { (m, r) -> Format.metric(m) to Format.seconds(r.timeS) },
+        curveTimeS = state.curve?.timeS ?: DoubleArray(0),
+        curveSpeedKmh = state.curve?.speedKmh ?: DoubleArray(0),
+        badge = "Medição " + confidenceLabel(attempt.confidence).lowercase(),
+        badgeColor = when (attempt.confidence) {
+            Confidence.RELIABLE -> Good
+            Confidence.DOUBTFUL -> Warn
+            Confidence.INVALID -> Bad
+        }.toArgb(),
+    )
 }
 
 private fun order(key: String): Int = DragMetric.DEFAULTS.indexOfFirst { it.key == key }.let { if (it < 0) Int.MAX_VALUE else it }

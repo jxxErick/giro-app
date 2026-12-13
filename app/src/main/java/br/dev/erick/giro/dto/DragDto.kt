@@ -35,6 +35,7 @@ data class DragRunState(
     val loading: Boolean = true,
     val attempt: DragAttempt? = null,
     val bikeName: String = "",
+    val bikePhoto: String? = null,
     val results: List<DragAttemptResult> = emptyList(),
     val curve: CurveData? = null,
     val options: List<CompareOption> = emptyList(),
