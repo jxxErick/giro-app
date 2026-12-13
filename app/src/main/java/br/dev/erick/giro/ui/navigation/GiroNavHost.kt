@@ -29,6 +29,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import br.dev.erick.giro.ui.screen.BikeEditScreen
+import br.dev.erick.giro.ui.screen.DragMetricsScreen
+import br.dev.erick.giro.ui.screen.DragRunScreen
+import br.dev.erick.giro.ui.screen.DragScreen
 import br.dev.erick.giro.ui.screen.GarageScreen
 import br.dev.erick.giro.ui.screen.HomeScreen
 import br.dev.erick.giro.ui.screen.LiveScreen
@@ -116,12 +119,20 @@ fun GiroNavHost(
             composable(Routes.RIDES) { RidesScreen(onOpenRide = { nav.navigate(Routes.ride(it)) }) }
             composable(Routes.RIDE) { RideDetailScreen(onBack = { nav.popBackStack() }, onShare = { nav.navigate(Routes.rideShare(it)) }) }
             composable(Routes.RIDE_SHARE) { Placeholder("Compartilhar") }
-            composable(Routes.DRAG) { Placeholder("Arrancada") }
+            composable(Routes.DRAG) {
+                DragScreen(
+                    onBack = { nav.popBackStack() },
+                    onOpenAttempt = { nav.navigate(Routes.dragRun(it)) },
+                    onEditMetrics = { nav.navigate(Routes.DRAG_METRICS) },
+                    onOpenLive = { nav.navigate(Routes.LIVE) { popUpTo(Routes.HOME) } },
+                )
+            }
+            composable(Routes.DRAG_RUN) { DragRunScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.STATS) { Placeholder("Estatísticas") }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = { nav.popBackStack() }, onOpenDragMetrics = { nav.navigate(Routes.DRAG_METRICS) })
             }
-            composable(Routes.DRAG_METRICS) { Placeholder("Métricas") }
+            composable(Routes.DRAG_METRICS) { DragMetricsScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.GARAGE) {
                 GarageScreen(
                     onOpenBike = { nav.navigate(Routes.bikeEdit(it)) },
