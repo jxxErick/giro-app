@@ -6,12 +6,12 @@
 
 ## Marco 0 — Fundação
 
-- [ ] T0.1 Gradle: módulos `engine` e `app`, catálogo de versões, wrapper
-- [ ] T0.2 `.gitignore`, `.editorconfig`, chave de release fora do Git
-- [ ] T0.3 App vazio com tema escuro, barra de baixo e navegação
-- [ ] T0.4 ArchUnit: pastas de camada e sufixos de nome
-- [ ] T0.5 CI: testes, Kover, lint e APK de debug
-- [ ] T0.6 README
+- [x] T0.1 Gradle: módulos `engine` e `app`, catálogo de versões, wrapper
+- [x] T0.2 `.gitignore`, `.editorconfig`, chave de release fora do Git
+- [x] T0.3 App vazio com tema escuro, barra de baixo e navegação
+- [x] T0.4 ArchUnit: pastas de camada e sufixos de nome
+- [x] T0.5 CI: testes, Kover, lint e APK de debug
+- [x] T0.6 README
 
 ## Marco 1 — Motor de medição (`engine`)
 
