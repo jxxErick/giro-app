@@ -1,6 +1,8 @@
 package br.dev.erick.giro.ui.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -20,10 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import br.dev.erick.giro.ui.screen.BikeEditScreen
+import br.dev.erick.giro.ui.screen.GarageScreen
 
 private data class TopLevel(val route: String, val label: String, val icon: ImageVector)
 
@@ -35,13 +40,13 @@ private val topLevels = listOf(
 )
 
 @Composable
-fun GiroNavHost() {
-    val nav = rememberNavController()
+fun GiroNavHost(nav: NavHostController = rememberNavController()) {
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination
     val showBar = topLevels.any { top -> current?.hierarchy?.any { it.route == top.route } == true }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0),
         bottomBar = {
             if (showBar) {
                 NavigationBar {
@@ -63,10 +68,21 @@ fun GiroNavHost() {
             }
         },
     ) { padding ->
-        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding)) {
-            topLevels.forEach { top ->
-                composable(top.route) { Placeholder(top.label) }
+        NavHost(
+            nav,
+            startDestination = Routes.HOME,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+        ) {
+            composable(Routes.HOME) { Placeholder("Início") }
+            composable(Routes.RIDES) { Placeholder("Rolês") }
+            composable(Routes.STATS) { Placeholder("Estatísticas") }
+            composable(Routes.GARAGE) {
+                GarageScreen(
+                    onOpenBike = { nav.navigate(Routes.bikeEdit(it)) },
+                    onAddBike = { nav.navigate(Routes.bikeEdit(0)) },
+                )
             }
+            composable(Routes.BIKE_EDIT) { BikeEditScreen(onDone = { nav.popBackStack() }) }
         }
     }
 }
