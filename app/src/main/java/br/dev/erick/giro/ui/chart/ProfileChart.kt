@@ -122,15 +122,17 @@ fun ProfileChart(
     }
 }
 
-private class Scale(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val yStep: Double) {
+internal class Scale(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val yStep: Double) {
     companion object {
-        fun of(xs: DoubleArray, ys: DoubleArray, floorZero: Boolean): Scale {
-            val lo = if (floorZero) 0.0 else ys.min()
-            val hi = ys.max()
+        fun of(xs: DoubleArray, ys: DoubleArray, floorZero: Boolean): Scale = of(xs.first(), xs.last(), ys.min(), ys.max(), floorZero)
+
+        fun of(firstX: Double, lastX: Double, minY: Double, maxY: Double, floorZero: Boolean): Scale {
+            val lo = if (floorZero) 0.0 else minY
+            val hi = maxY
             val step = niceStep((hi - lo).coerceAtLeast(1.0) / 3)
             val minY = floor(lo / step) * step
             val maxY = ceil(hi / step) * step
-            return Scale(xs.first(), xs.last().coerceAtLeast(xs.first() + 1e-9), minY, maxY.coerceAtLeast(minY + step), step)
+            return Scale(firstX, lastX.coerceAtLeast(firstX + 1e-9), minY, maxY.coerceAtLeast(minY + step), step)
         }
 
         private fun niceStep(raw: Double): Double {
@@ -146,15 +148,15 @@ private class Scale(val minX: Double, val maxX: Double, val minY: Double, val ma
     }
 }
 
-private class Plot(val left: Float, val top: Float, val right: Float, val bottom: Float) {
+internal class Plot(val left: Float, val top: Float, val right: Float, val bottom: Float) {
     fun x(s: Scale, v: Double) = left + ((v - s.minX) / (s.maxX - s.minX)).toFloat() * (right - left)
     fun y(s: Scale, v: Double) = bottom - ((v - s.minY) / (s.maxY - s.minY)).toFloat() * (bottom - top)
 }
 
-private val PLOT_LEFT = 40.dp
-private val PLOT_RIGHT = 4.dp
+internal val PLOT_LEFT = 40.dp
+internal val PLOT_RIGHT = 4.dp
 
-private fun nearest(xs: DoubleArray, scale: Scale, px: Float, left: Float, right: Float): Int {
+internal fun nearest(xs: DoubleArray, scale: Scale, px: Float, left: Float, right: Float): Int {
     val fraction = ((px - left) / (right - left)).coerceIn(0f, 1f)
     val target = scale.minX + fraction * (scale.maxX - scale.minX)
     var lo = 0
@@ -166,7 +168,7 @@ private fun nearest(xs: DoubleArray, scale: Scale, px: Float, left: Float, right
     return if (lo > 0 && abs(xs[lo - 1] - target) < abs(xs[lo] - target)) lo - 1 else lo
 }
 
-private fun DrawScope.drawGrid(
+internal fun DrawScope.drawGrid(
     s: Scale,
     plot: Plot,
     colors: ChartColors,
@@ -199,7 +201,7 @@ private fun DrawScope.drawGrid(
 private fun formatTick(v: Double): String =
     if (abs(v) >= 10_000) "${(v / 1000).toInt()}k" else String.format(java.util.Locale.forLanguageTag("pt-BR"), "%,.0f", v)
 
-private fun DrawScope.drawSeries(xs: DoubleArray, ys: DoubleArray, s: Scale, plot: Plot, color: Color) {
+internal fun DrawScope.drawSeries(xs: DoubleArray, ys: DoubleArray, s: Scale, plot: Plot, color: Color, wash: Boolean = true) {
     val line = Path()
     val area = Path()
     for (i in xs.indices) {
@@ -216,6 +218,6 @@ private fun DrawScope.drawSeries(xs: DoubleArray, ys: DoubleArray, s: Scale, plo
     }
     area.lineTo(plot.x(s, xs.last()), plot.bottom)
     area.close()
-    drawPath(area, color.copy(alpha = 0.10f))
+    if (wash) drawPath(area, color.copy(alpha = 0.10f))
     drawPath(line, color, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
