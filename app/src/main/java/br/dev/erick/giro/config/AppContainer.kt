@@ -12,6 +12,7 @@ import br.dev.erick.giro.repository.DragRepository
 import br.dev.erick.giro.repository.RideRepository
 import br.dev.erick.giro.repository.SampleRepository
 import br.dev.erick.giro.repository.SettingsRepository
+import br.dev.erick.giro.service.BackupService
 import br.dev.erick.giro.service.DeviceService
 import br.dev.erick.giro.service.ExportService
 import br.dev.erick.giro.service.MotionSensorService
@@ -42,6 +43,7 @@ class AppContainer(val context: Context) {
     val stats = StatsService()
     val records by lazy { RecordService(rides, drag) }
     val export by lazy { ExportService(context) }
+    val backup by lazy { BackupService(context) { database } }
 
     val photos by lazy { PhotoService(context) }
     val gnss by lazy { GnssLocationService(context) }
