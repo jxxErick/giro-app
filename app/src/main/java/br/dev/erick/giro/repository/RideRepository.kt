@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import br.dev.erick.giro.model.BikeTotals
 import br.dev.erick.giro.model.Ride
 import kotlinx.coroutines.flow.Flow
 
@@ -42,6 +43,9 @@ interface RideRepository {
 
     @Query("SELECT * FROM ride WHERE status = 'FINISHED' ORDER BY started_at DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Ride>>
+
+    @Query("SELECT bike_id, SUM(distance_m) AS distance_m, COUNT(*) AS rides FROM ride WHERE status = 'FINISHED' GROUP BY bike_id")
+    fun observeTotalsByBike(): Flow<List<BikeTotals>>
 
     @Query("SELECT COALESCE(SUM(distance_m), 0) FROM ride WHERE bike_id = :bikeId AND status = 'FINISHED'")
     fun observeDistanceM(bikeId: Long): Flow<Double>
