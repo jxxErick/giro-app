@@ -33,6 +33,8 @@ import br.dev.erick.giro.ui.screen.GarageScreen
 import br.dev.erick.giro.ui.screen.HomeScreen
 import br.dev.erick.giro.ui.screen.LiveScreen
 import br.dev.erick.giro.ui.screen.OnboardingScreen
+import br.dev.erick.giro.ui.screen.RideDetailScreen
+import br.dev.erick.giro.ui.screen.RidesScreen
 import br.dev.erick.giro.ui.screen.SettingsScreen
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -111,8 +113,9 @@ fun GiroNavHost(
                     },
                 )
             }
-            composable(Routes.RIDES) { Placeholder("Rolês") }
-            composable(Routes.RIDE) { Placeholder("Rolê") }
+            composable(Routes.RIDES) { RidesScreen(onOpenRide = { nav.navigate(Routes.ride(it)) }) }
+            composable(Routes.RIDE) { RideDetailScreen(onBack = { nav.popBackStack() }, onShare = { nav.navigate(Routes.rideShare(it)) }) }
+            composable(Routes.RIDE_SHARE) { Placeholder("Compartilhar") }
             composable(Routes.DRAG) { Placeholder("Arrancada") }
             composable(Routes.STATS) { Placeholder("Estatísticas") }
             composable(Routes.SETTINGS) {
