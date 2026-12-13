@@ -15,6 +15,7 @@ object Format {
     private val dateTime = DateTimeFormatter.ofPattern("EEE, d 'de' MMM 'de' yyyy · HH:mm", locale)
     private val dayMonth = DateTimeFormatter.ofPattern("d MMM", locale)
     private val date = DateTimeFormatter.ofPattern("dd/MM/yyyy", locale)
+    private val time = DateTimeFormatter.ofPattern("HH:mm", locale)
 
     fun decimal(value: Double, digits: Int = 1): String = String.format(locale, "%,.${digits}f", value)
 
@@ -62,6 +63,9 @@ object Format {
     fun dayMonth(epochMs: Long): String = dayMonth.format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
     fun date(epochMs: Long): String = date.format(Instant.ofEpochMilli(epochMs).atZone(zone))
+
+    /** Wall clock time: "18:42". */
+    fun time(epochMs: Long): String = time.format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
     /** Short label for lists and charts: "0–100 km/h", "402 m", "100–0 km/h". */
     fun metric(metric: DragMetric): String = when (metric) {
