@@ -113,6 +113,17 @@ function cityRide() {
       nextOut += 1;
     }
   }
+  // Come to a full stop and wait at the end
+  for (let k = 0; k < 12 / dt; k++) {
+    v = Math.max(0, v - BRAKE * dt);
+    s = Math.min(total, s + v * dt);
+    t += dt;
+    if (t >= nextOut) {
+      const [e, n] = along(path, s);
+      lines.push(row(nextOut, e, n, 1050, v, GOOD));
+      nextOut += 1;
+    }
+  }
   return lines;
 }
 
