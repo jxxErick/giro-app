@@ -73,11 +73,11 @@
 
 ## Marco 7 — Recordes e estatísticas
 
-- [ ] T7.1 `RecordService`: recordes por moto (RF39, RF40)
-- [ ] T7.2 Ficha da moto: odômetro estimado e correção (RF03, RF04)
-- [ ] T7.3 Evolução de cada recorde (RF41)
-- [ ] T7.4 Estatísticas por semana, mês e ano (RF42)
-- [ ] T7.5 Comparar motos (RF43)
+- [x] T7.1 `RecordService`: recordes por moto (RF39, RF40)
+- [x] T7.2 Ficha da moto: odômetro estimado e correção (RF03, RF04)
+- [x] T7.3 Evolução de cada recorde (RF41)
+- [x] T7.4 Estatísticas por semana, mês e ano (RF42)
+- [x] T7.5 Comparar motos (RF43)
 
 ## Marco 8 — Compartilhar, exportar, backup e ajustes
 
