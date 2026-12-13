@@ -30,6 +30,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val satellitesDoubtful = intPreferencesKey("satellites_doubtful")
         val maxDownhill = doublePreferencesKey("max_downhill")
         val replayFile = stringPreferencesKey("replay_file")
+        val replaySpeedUp = intPreferencesKey("replay_speed_up")
     }
 
     val settings: Flow<AppSettings> = store.data.map(::read)
@@ -53,6 +54,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             p[Keys.maxDownhill] = next.maxDownhillPct
             val replay = next.replayFile
             if (replay != null) p[Keys.replayFile] = replay else p.remove(Keys.replayFile)
+            p[Keys.replaySpeedUp] = next.replaySpeedUp
         }
     }
 
@@ -72,6 +74,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             satellitesDoubtful = p[Keys.satellitesDoubtful] ?: defaults.satellitesDoubtful,
             maxDownhillPct = p[Keys.maxDownhill] ?: defaults.maxDownhillPct,
             replayFile = p[Keys.replayFile],
+            replaySpeedUp = p[Keys.replaySpeedUp] ?: defaults.replaySpeedUp,
         )
     }
 }

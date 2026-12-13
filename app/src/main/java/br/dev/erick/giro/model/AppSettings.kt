@@ -22,6 +22,8 @@ data class AppSettings(
     val maxDownhillPct: Double = ConfidenceLimits().maxDownhillPct,
     /** Debug builds only: replay a recorded CSV instead of the GNSS (RNF09). */
     val replayFile: String? = null,
+    /** How much faster than real time the replay plays. */
+    val replaySpeedUp: Int = 1,
 ) {
     val dragMetrics: List<DragMetric> get() = dragMetricKeys.mapNotNull { DragMetric.parse(it) }
 
