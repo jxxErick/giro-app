@@ -52,13 +52,13 @@
 
 ## Marco 5 — Resumo e histórico
 
-- [ ] T5.1 Mapa MapLibre com trajeto colorido e marcadores (RF17)
-- [ ] T5.2 Números do rolê (RF18, RF21)
-- [ ] T5.3 Gráficos de velocidade e altimetria com cursor ligado ao mapa (RF19)
-- [ ] T5.4 Parciais por km (RF20)
-- [ ] T5.5 Título, nota e troca de moto; excluir (RF22)
-- [ ] T5.6 Histórico com filtro por moto e período (RF23)
-- [ ] T5.7 Início com moto atual e últimos rolês
+- [x] T5.1 Mapa MapLibre com trajeto colorido e marcadores (RF17)
+- [x] T5.2 Números do rolê (RF18, RF21)
+- [x] T5.3 Gráficos de velocidade e altimetria com cursor ligado ao mapa (RF19)
+- [x] T5.4 Parciais por km (RF20)
+- [x] T5.5 Título, nota e troca de moto; excluir (RF22)
+- [x] T5.6 Histórico com filtro por moto e período (RF23)
+- [x] T5.7 Início com moto atual e últimos rolês
 
 ## Marco 6 — Arrancada
 
