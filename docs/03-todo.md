@@ -36,19 +36,19 @@
 
 ## Marco 3 — Gravação
 
-- [ ] T3.1 `GnssLocationService` (GPS_PROVIDER + GnssStatus)
-- [ ] T3.2 `ReplayLocationService` e CSVs de teste (RNF09)
-- [ ] T3.3 `RecordingSessionService`: filtro, números ao vivo, buffer, pausa automática (RF07, RF10, RF11)
-- [ ] T3.4 `RecordingForegroundService` e notificação (RF08)
-- [ ] T3.5 Recuperação de rolê interrompido (RF09)
-- [ ] T3.6 Boas-vindas, permissões e bateria (RF57)
+- [x] T3.1 `GnssLocationService` (GPS_PROVIDER + GnssStatus)
+- [x] T3.2 `ReplayLocationService` e CSVs de teste (RNF09)
+- [x] T3.3 `RecordingSessionService`: filtro, números ao vivo, buffer, pausa automática (RF07, RF10, RF11)
+- [x] T3.4 `RecordingForegroundService` e notificação (RF08)
+- [x] T3.5 Recuperação de rolê interrompido (RF09)
+- [x] T3.6 Boas-vindas, permissões e bateria (RF57)
 
 ## Marco 4 — Painel ao vivo
 
-- [ ] T4.1 Tela de pilotagem: velocidade, tempo, distância, máxima, sinal (RF13)
-- [ ] T4.2 Encerrar segurando, pausar e retomar (RF14)
-- [ ] T4.3 Paisagem (RF16)
-- [ ] T4.4 `VoiceService`: resumo a cada N km (RF15)
+- [x] T4.1 Tela de pilotagem: velocidade, tempo, distância, máxima, sinal (RF13)
+- [x] T4.2 Encerrar segurando, pausar e retomar (RF14)
+- [x] T4.3 Paisagem (RF16)
+- [x] T4.4 `VoiceService`: resumo a cada N km (RF15)
 
 ## Marco 5 — Resumo e histórico
 
