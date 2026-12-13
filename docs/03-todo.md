@@ -28,11 +28,11 @@
 
 ## Marco 2 — Banco e garagem
 
-- [ ] T2.1 Entidades, conversores e `AppDatabase` (esquema exportado)
-- [ ] T2.2 DAOs e `SettingsRepository`
-- [ ] T2.3 `AppContainer`
-- [ ] T2.4 Garagem: lista, cadastro, edição, arquivar, moto padrão (RF01, RF02)
-- [ ] T2.5 Foto da moto (seletor de fotos, cópia interna)
+- [x] T2.1 Entidades e `AppDatabase` (esquema exportado; o Room guarda os enums como texto sozinho)
+- [x] T2.2 DAOs e `SettingsRepository`
+- [x] T2.3 `AppContainer`
+- [x] T2.4 Garagem: lista, cadastro, edição, arquivar, moto padrão (RF01, RF02)
+- [x] T2.5 Foto da moto (seletor de fotos, cópia interna)
 
 ## Marco 3 — Gravação
 
