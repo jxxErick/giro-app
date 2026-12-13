@@ -59,6 +59,9 @@ abstract class DragRepository {
     @Query("SELECT * FROM drag_attempt WHERE bike_id = :bikeId ORDER BY started_at DESC")
     abstract fun observeAttemptsOfBike(bikeId: Long): Flow<List<DragAttempt>>
 
+    @Query("SELECT * FROM drag_attempt ORDER BY started_at DESC LIMIT :limit")
+    abstract fun observeRecentAttempts(limit: Int): Flow<List<DragAttempt>>
+
     @Query("SELECT * FROM drag_attempt WHERE id = :id")
     abstract fun observeAttempt(id: Long): Flow<DragAttempt?>
 
