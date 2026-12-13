@@ -104,7 +104,7 @@ Cai a amostra com precisão horizontal acima de 50 m, tempo repetido ou voltando
 - **Distância:** soma de Haversine entre amostras do mesmo `segment`, só quando a velocidade média do par passa de 0,5 m/s (o GPS parado "anda" alguns metros).
 - **Tempo em movimento:** soma dos intervalos com velocidade média ≥ 3 km/h e intervalo ≤ 10 s.
 - **Altimetria:** ganho com histerese de 3 m (só conta subida depois de passar 3 m do último vale).
-- **Máxima confiável:** maior velocidade entre amostras com precisão de velocidade ≤ 1,5 m/s (quando informada), precisão horizontal ≤ 25 m, diferença ≤ 8 km/h para a média das vizinhas e aceleração até as vizinhas ≤ 1,5 G.
+- **Máxima confiável:** maior velocidade entre amostras com precisão de velocidade ≤ 1,5 m/s (quando informada), precisão horizontal ≤ 25 m e aceleração até as vizinhas ≤ 1,5 G. Um ponto sozinho mais de 8 km/h acima de duas vizinhas que concordam entre si só vale se o Doppler informar precisão ≤ 0,5 m/s.
 - **G:** derivada da velocidade Doppler entre amostras com intervalo ≤ 2 s, média móvel de 2 intervalos, limitada a 2 G.
 - **Parciais por km:** tempo do cruzamento de cada km interpolado.
 - **Faixas de cor do mapa:** < 30, 30–60, 60–90, 90–120, 120–150, ≥ 150 km/h.
