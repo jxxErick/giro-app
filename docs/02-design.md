@@ -41,7 +41,7 @@ App Android nativo, tudo no celular (D1), em dois módulos Gradle:
 | Testes | JUnit 6 + kotlin-test no `engine`, Kover (≥ 90%), JUnit 4 + ArchUnit no `app` |
 | CI | GitHub Actions: testes, lint, cobertura e APK de debug como artefato |
 
-`minSdk` 26 (RNF01), `targetSdk`/`compileSdk` 36.
+`minSdk` 26 (RNF01), `targetSdk` 36 e `compileSdk` 37.2 (as bibliotecas AndroidX atuais exigem). Gradle 9.9.
 
 ## 3. Pastas (camadas)
 
