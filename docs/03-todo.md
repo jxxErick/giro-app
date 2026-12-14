@@ -88,11 +88,11 @@
 
 ## Marco 9 — Entrega
 
-- [ ] T9.1 Teste no emulador com o replay: rolê e arrancada de ponta a ponta
-- [ ] T9.2 Ícone e nome do app
-- [ ] T9.3 APK de release assinado
-- [ ] T9.4 Release no GitHub com o APK
-- [ ] T9.5 README final
+- [x] T9.1 Teste no emulador com o replay: rolê e arrancada de ponta a ponta
+- [x] T9.2 Ícone e nome do app
+- [x] T9.3 APK de release assinado
+- [x] T9.4 Release no GitHub com o APK
+- [x] T9.5 README final
 
 ## Pendente com o Erick
 
