@@ -28,7 +28,7 @@ App Android nativo, tudo no celular (D1), em dois módulos Gradle:
 |---|---|
 | Linguagem | Kotlin 2.4 (D2), Java 17 como alvo de bytecode |
 | Build | Gradle 9 + Android Gradle Plugin 9.5 (Kotlin embutido), catálogo de versões |
-| UI | Jetpack Compose (BOM 2026.12) + Material 3, tema escuro por padrão |
+| UI | Jetpack Compose (BOM 2026.12) + Material 3, só tema claro (atlas rodoviário, fonte Barlow) |
 | Navegação | Navigation Compose 2.10 |
 | Banco | Room 2.8 (KSP), esquema exportado em `app/schemas` |
 | Preferências | DataStore Preferences |
@@ -168,9 +168,11 @@ Por métrica: melhor, média e desvio padrão das tentativas `RELIABLE`.
 
 Barra de baixo: Início, Rolês, Garagem, Estatísticas. Ajustes pelo ícone do topo.
 
+**Visual:** cara de atlas rodoviário de papel, só no claro (lê melhor ao sol no guidão). Fundo de papel `#F4F1E8`, tinta quase preta, a cor principal é o laranja-avermelhado das rodovias no mapa (`#B83C12`), com o marrom das curvas de nível e o azul de água das cartas como apoio (o verde fica só para "bom" e "recorde"). Os cartões são caixas de legenda: papel branco com um filete fino. Títulos e números em **Barlow Condensed** e o resto em **Barlow**, fontes livres (SIL OFL, licença em `app/src/main/assets/licenses`) desenhadas a partir das letras das placas de estrada. Os números ao vivo usam algarismos de largura fixa para não tremer. Os cards de compartilhar continuam escuros, porque são imagem para rede social.
+
 ## 8. Mapa
 
-`MapView` do MapLibre dentro de `AndroidView`, estilo `https://tiles.openfreemap.org/styles/dark` (claro: `liberty`). O trajeto é um `GeoJsonSource` com um trecho por faixa de velocidade e `line-color` vindo da propriedade. O cursor dos gráficos move um círculo num segundo `GeoJsonSource`. Sem internet, o trajeto aparece sobre fundo liso (RNF02).
+`MapView` do MapLibre dentro de `AndroidView`, estilo `https://tiles.openfreemap.org/styles/liberty` (o `dark` continua no código, mas o app é só claro). O trajeto é um `GeoJsonSource` com um trecho por faixa de velocidade e `line-color` vindo da propriedade. O cursor dos gráficos move um círculo num segundo `GeoJsonSource`. Sem internet, o trajeto aparece sobre fundo liso (RNF02).
 
 ## 9. Exportar, compartilhar e backup
 

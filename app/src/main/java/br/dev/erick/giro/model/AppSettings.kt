@@ -3,8 +3,6 @@ package br.dev.erick.giro.model
 import br.dev.erick.giro.engine.model.ConfidenceLimits
 import br.dev.erick.giro.engine.model.DragMetric
 
-enum class ThemeMode { DARK, LIGHT, SYSTEM }
-
 /** Everything the rider can adjust (RF27, RF58). */
 data class AppSettings(
     val onboardingDone: Boolean = false,
@@ -15,7 +13,6 @@ data class AppSettings(
     val autoPause: Boolean = true,
     val rollout: Boolean = false,
     val keepScreenOn: Boolean = true,
-    val theme: ThemeMode = ThemeMode.DARK,
     val dragMetricKeys: List<String> = DragMetric.DEFAULTS.map { it.key },
     val speedAccDoubtfulMps: Double = ConfidenceLimits().speedAccDoubtfulMps,
     val satellitesDoubtful: Int = ConfidenceLimits().satellitesDoubtful,

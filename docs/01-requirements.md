@@ -81,7 +81,7 @@ Prioridade: **M** = Must (MVP) · **S** = Should · **C** = Could (backlog).
 
 | ID | Requisito | Prior. |
 |---|---|---|
-| RF13 | Tela de pilotagem: velocidade grande, tempo, distância, máxima do rolê e qualidade do sinal; legível ao sol, tema escuro, tela ligada enquanto aberta | M |
+| RF13 | Tela de pilotagem: velocidade grande, tempo, distância, máxima do rolê e qualidade do sinal; legível ao sol (fundo claro, números grandes), tela ligada enquanto aberta | M |
 | RF14 | Nenhuma ação obrigatória com a moto andando: botões grandes, e encerrar pede segurar o botão (evita toque sem querer) | M |
 | RF15 | Avisos de voz: a cada X km (distância, tempo, média) e resultado da arrancada | S |
 | RF16 | Modo paisagem para celular preso no guidão | S |
@@ -171,7 +171,7 @@ Prioridade: **M** = Must (MVP) · **S** = Should · **C** = Could (backlog).
 | ID | Requisito | Prior. |
 |---|---|---|
 | RF57 | Primeiro acesso guiado: permissões (localização precisa, notificações) e, em celulares que matam app (Xiaomi, Samsung, Motorola…), o passo a passo para tirar o app da economia de bateria | M |
-| RF58 | Ajustes de voz, pausa automática, rollout, limites do selo de confiança, tema | S |
+| RF58 | Ajustes de voz, pausa automática, rollout, limites do selo de confiança (o tema é fixo no claro) | S |
 
 ## 6. Requisitos não funcionais
 

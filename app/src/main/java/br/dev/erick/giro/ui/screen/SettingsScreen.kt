@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.erick.giro.config.Format
-import br.dev.erick.giro.model.ThemeMode
 import br.dev.erick.giro.ui.component.ChoiceRow
 import br.dev.erick.giro.ui.component.GiroTopBar
 import br.dev.erick.giro.ui.component.NavRow
@@ -97,22 +96,6 @@ fun SettingsScreen(
                 format = { "${Format.decimal(it.toDouble(), 1)}%" },
                 onChange = { v -> vm.update { it.copy(maxDownhillPct = (v * 2).roundToInt() / 2.0) } },
                 subtitle = "Ladeira abaixo ajuda; acima disso a tentativa fica duvidosa",
-            )
-
-            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-            Section("Aparência")
-            ChoiceRow(
-                "Tema",
-                ThemeMode.entries,
-                s.theme,
-                {
-                    when (it) {
-                        ThemeMode.DARK -> "Escuro"
-                        ThemeMode.LIGHT -> "Claro"
-                        ThemeMode.SYSTEM -> "Do sistema"
-                    }
-                },
-                { v -> vm.update { it.copy(theme = v) } },
             )
 
             backup()

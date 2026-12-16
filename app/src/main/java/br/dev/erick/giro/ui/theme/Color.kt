@@ -2,16 +2,22 @@ package br.dev.erick.giro.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Brand = Color(0xFFFF7A1A)
-val BrandDim = Color(0xFFB85310)
-val Ink = Color(0xFF0E0F11)
-val Surface1 = Color(0xFF16181B)
-val Surface2 = Color(0xFF1F2226)
-val Outline = Color(0xFF3A3F45)
-val TextHigh = Color(0xFFF4F5F6)
-val TextMid = Color(0xFFA9AFB6)
+// Road atlas: paper, map ink, the red-orange of a highway, the brown of contour lines and water blue
+val Paper = Color(0xFFF4F1E8)
+val PaperRaised = Color(0xFFFBF9F4)
+val PaperDeep = Color(0xFFEAE5D8)
+val Rule = Color(0xFFD5CEBD)
+val Graphite = Color(0xFF7D776A)
+val Ink = Color(0xFF1E2320)
+val InkMid = Color(0xFF545A55)
+val Route = Color(0xFFB83C12)
+val RouteTint = Color(0xFFF8DCCD)
+val Contour = Color(0xFF6A5436)
+val Sand = Color(0xFFEADFC9)
+val Water = Color(0xFF1D5E8A)
+val WaterTint = Color(0xFFD4E5F1)
 
-// Status colors for the confidence badge and the GPS signal
-val Good = Color(0xFF3DDC84)
-val Warn = Color(0xFFFFC233)
-val Bad = Color(0xFFFF4D4F)
+// Status colors for the confidence badge and the GPS signal, dark enough to read on paper and on their own tint
+val Good = Color(0xFF17652F)
+val Warn = Color(0xFF7A4E00)
+val Bad = Color(0xFFB3261E)
